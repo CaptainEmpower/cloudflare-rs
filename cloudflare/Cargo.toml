@@ -1,13 +1,19 @@
 [package]
-name = "cloudflare"
-version = "0.14.1"
+name = "cloudflare-hackitect"
+version = "0.14.1+hackitect.1"
 authors = ["Noah Kennedy <nkennedy@cloudflare.com>", "Jeff Hiner <jhiner@cloudflare.com>", "Kenneth Eversole <keversole@cloudflare.com>"]
-repository = "https://github.com/cloudflare/cloudflare-rs"
+repository = "https://github.com/CaptainEmpower/cloudflare-rs"
 edition = "2021"
 description = "Rust library for the Cloudflare v4 API"
 keywords = ["cloudflare", "api", "client"]
 categories = ["api-bindings", "web-programming::http-client"]
 license = "BSD-3-Clause"
+
+# The package publishes to crates.io as `cloudflare-hackitect` (upstream owns
+# the `cloudflare` name there), but the library keeps the `cloudflare` name
+# so consumers' `cloudflare::` paths do not change.
+[lib]
+name = "cloudflare"
 
 [features]
 default = ["default-tls"]
